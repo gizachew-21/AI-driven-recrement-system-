@@ -1,0 +1,8 @@
+fastapi==0.135.2
+uvicorn==0.42.0
+scikit-learn==1.8.0
+numpy==2.4.3
+pydantic==2.12.5
+spacy==3.8.7
+sentence-transformers==3.4.1
+torch==2.7.0

@@ -1,0 +1,148 @@
+@import "tailwindcss";
+
+* {
+  font-family: 'Poppins', sans-serif;
+}
+
+/* ── Premium smooth transition on every element ── */
+*, *::before, *::after {
+  transition:
+    background-color 0.3s ease-in-out,
+    border-color     0.3s ease-in-out,
+    color            0.3s ease-in-out,
+    box-shadow       0.3s ease-in-out,
+    opacity          0.3s ease-in-out;
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   DESIGN SYSTEM — Two-color palette
+   Primary:    #4318FF (Deep Indigo)
+   Background: #F4F7FE (Light grey-blue) / #FFFFFF (cards)
+   Text:       #1B254B (headings) / #A0AEC0 (subtext)
+   Status:     #22C55E (success/green) / #EF4444 (error/red)
+───────────────────────────────────────────────────────────────────────────── */
+:root,
+.light-theme {
+  /* Backgrounds */
+  --bg-page:        #F4F7FE;
+  --bg-card:        #FFFFFF;
+  --bg-alt:         #F4F7FE;
+
+  /* Text */
+  --text-primary:   #1B254B;
+  --text-muted:     #A0AEC0;
+  --text-inverse:   #FFFFFF;
+
+  /* Primary accent — ONE color for all actions, icons, active states */
+  --accent:         #4318FF;
+  --accent-hover:   #3311CC;
+  --accent-soft:    rgba(67,24,255,0.08);
+  --btn-gradient:   linear-gradient(135deg, #4318FF 0%, #6B46FF 100%);
+
+  /* Status — only green (success) and red (error) */
+  --status-success-bg:   #F0FDF4;
+  --status-success-text: #16A34A;
+  --status-error-bg:     #FEF2F2;
+  --status-error-text:   #DC2626;
+
+  /* Hero */
+  --hero-bg:        linear-gradient(135deg, #C7D2FE 0%, #DDD6FE 35%, #EDE9FE 65%, #F4F7FE 100%);
+  --hero-text:      #1B254B;
+  --hero-muted:     #A0AEC0;
+  --hero-badge-bg:  rgba(67,24,255,0.08);
+  --hero-badge-border: rgba(67,24,255,0.25);
+  --hero-grid:      rgba(67,24,255,0.04);
+  --hero-blob1:     rgba(67,24,255,0.18);
+  --hero-blob2:     rgba(107,70,255,0.18);
+  --wave-fill:      #F4F7FE;
+
+  /* Navbar */
+  --nav-bg:         rgba(255,255,255,0.92);
+  --nav-border:     rgba(67,24,255,0.10);
+  --nav-shadow:     rgba(149,157,165,0.20) 0px 8px 24px;
+  --nav-text:       #1B254B;
+  --nav-muted:      #A0AEC0;
+
+  /* Cards */
+  --card-border:    #E8EDF5;
+  --card-shadow:    rgba(149,157,165,0.15) 0px 4px 16px;
+
+  /* Illustration card */
+  --illus-card-bg:  rgba(255, 255, 255, 0.7);
+  --illus-border:   rgba(255, 255, 255, 0.6);
+  --illus-box-bg:   rgba(255, 255, 255, 0.8);
+  --illus-box-border: rgba(67, 24, 255, 0.1);
+  --illus-text:     #1B254B;
+  --illus-text-muted: #A0AEC0;
+
+  /* CTA */
+  --cta-bg:         linear-gradient(135deg, #3730A3 0%, #4318FF 50%, #6B46FF 100%);
+
+  /* Footer */
+  --footer-bg:      #1B254B;
+
+  /* Dashboard */
+  --dash-sidebar:   #1B254B;
+  --dash-bg:        #F4F7FE;
+  --dash-card:      #FFFFFF;
+  --dash-border:    #E8EDF5;
+  --dash-shadow:    rgba(149,157,165,0.12) 0px 4px 16px;
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   DARK MODE
+───────────────────────────────────────────────────────────────────────────── */
+.dark-theme {
+  --bg-page:        #0B1437;
+  --bg-card:        #111C44;
+  --bg-alt:         #0D1A3E;
+
+  --text-primary:   #FFFFFF;
+  --text-muted:     rgba(255,255,255,0.55);
+  --text-inverse:   #1B254B;
+
+  --accent:         #6B46FF;
+  --accent-hover:   #8F6FFF;
+  --accent-soft:    rgba(107,70,255,0.15);
+  --btn-gradient:   linear-gradient(135deg, #4318FF 0%, #6B46FF 100%);
+
+  --status-success-bg:   rgba(34,197,94,0.15);
+  --status-success-text: #4ADE80;
+  --status-error-bg:     rgba(239,68,68,0.15);
+  --status-error-text:   #F87171;
+
+  --hero-bg:        linear-gradient(135deg, #0B1437 0%, #111C44 50%, #0D1A3E 100%);
+  --hero-text:      #FFFFFF;
+  --hero-muted:     rgba(255,255,255,0.60);
+  --hero-badge-bg:  rgba(107,70,255,0.15);
+  --hero-badge-border: rgba(107,70,255,0.30);
+  --hero-grid:      rgba(255,255,255,0.03);
+  --hero-blob1:     rgba(67,24,255,0.12);
+  --hero-blob2:     rgba(107,70,255,0.12);
+  --wave-fill:      #0B1437;
+
+  --nav-bg:         rgba(11,20,55,0.82);
+  --nav-border:     rgba(107,70,255,0.15);
+  --nav-shadow:     0 4px 32px rgba(0,0,0,0.40);
+  --nav-text:       #FFFFFF;
+  --nav-muted:      rgba(255,255,255,0.55);
+
+  --card-border:    rgba(255,255,255,0.06);
+  --card-shadow:    0 2px 16px rgba(0,0,0,0.30);
+
+  --illus-card-bg:  rgba(255,255,255,0.07);
+  --illus-border:   rgba(255,255,255,0.12);
+  --illus-box-bg:   rgba(255,255,255,0.10);
+  --illus-box-border: rgba(255,255,255,0.10);
+  --illus-text:     #FFFFFF;
+  --illus-text-muted: rgba(255,255,255,0.60);
+
+  --cta-bg:         linear-gradient(135deg, #0B1437 0%, #111C44 50%, #0D1A3E 100%);
+  --footer-bg:      #070E2B;
+
+  --dash-sidebar:   #111C44;
+  --dash-bg:        #0B1437;
+  --dash-card:      #111C44;
+  --dash-border:    rgba(255,255,255,0.06);
+  --dash-shadow:    0 2px 16px rgba(0,0,0,0.30);
+}
